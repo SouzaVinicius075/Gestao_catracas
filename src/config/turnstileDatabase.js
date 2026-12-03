@@ -4,7 +4,7 @@ configDotenv()
 
 import path from 'path';
 
-const mdbPath = path.resolve('C:/Users/Usuário/Documents/Vinicius/TopAcesso.mdb');
+const mdbPath = path.resolve(process.env.CAMINHO_MDB);
 
 const senhaMdb = process.env.MDB_PWD;
 

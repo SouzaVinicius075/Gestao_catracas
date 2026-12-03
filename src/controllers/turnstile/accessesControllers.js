@@ -1,5 +1,7 @@
 import accessModels from "../../models/turnstile/accessModels.js";
 import servicesModels from "../../models/servicesModels.js";
+import pdfReports from "../../services/pdfReports.js"
+import xlsReports from "../../services/xlsReports.js"
 
 const list = async (req, res) => {
     try {
@@ -117,7 +119,14 @@ const clientsByServices = async (req, res) => {
 
             return acc
         }, {})
-        return res.status(200).json(dadosTratados)
+        let zipBuffer
+        req.query.formato == 'pdf' ? zipBuffer = await pdfReports.gerarRelatorioPdfClientes(dadosTratados) : zipBuffer = await xlsReports.gerarRelatorioXlsClientes(dadosTratados)
+        // const zipBuffer = await pdfReports.gerarRelatorioPdfClientes(dadosTratados)
+        // const zipBuffer = await xlsReports.gerarRelatorioXlsClientes(dadosTratados)
+        res.setHeader("Content-Type", "application/zip")
+        res.setHeader("Content-Disposition", "attachment; filename=relatorios.zip")
+        return res.status(200).send(zipBuffer)
+
 
     } catch (error) {
         return res.status(500).json(error.message)

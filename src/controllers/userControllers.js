@@ -10,7 +10,7 @@ const insert = async (req, res) => {
         const insertedUser = await usersModels.insert(insertUserObject)
 
 
-        return res.status(200).json(insertUser)
+        return res.status(200).json(insertedUser)
     } catch (error) {
 
         return res.status(500).json(error.message)
@@ -33,16 +33,28 @@ const list = async (req, res) => {
         return res.status(500).json(error.message)
     }
 }
-const update = (req, res) => {
+const update = async (req, res) => {
     try {
+        let { nome, email, senha } = req.body
+        if (senha)
+            senha = await bcrypt.hash(senha, 12)
+        const updateData = Object.fromEntries(
+            Object.entries({ nome, email, senha }).filter(([, valor]) => valor)
+        )
 
+        await usersModels.update({ id: Number(req.params.userID) }, updateData)
+
+        return res.status(204).json()
     } catch (error) {
+        console.log(error.message);
 
+        return res.status(500).json(error.message)
     }
 }
 
 export default {
     insert,
     find,
-    list
+    list,
+    update
 }

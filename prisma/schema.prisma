@@ -64,6 +64,7 @@ model Comandas {
   id_centro_custo Int
   id_servico      Int
   quantidade      Int
+  data_referencia DateTime @db.Date
   created_by      Int
   created_at      DateTime @default(now())
   assinado        Boolean  @default(false)

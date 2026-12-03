@@ -1,5 +1,5 @@
 import companyModels from "../models/companyModels.js";
-
+import employerModels from "../models/turnstile/companyModels.js"
 const list = async (req, res) => {
     try {
         const companiesList = await companyModels.listwithCC()
@@ -54,9 +54,17 @@ const update = async (req, res) => {
         return res.status(500).json(error.message)
     }
 }
+const remove = async (req, res) => {
+    try {
+
+    } catch (error) {
+
+    }
+}
 export default {
     list,
     find,
     insert,
-    update
+    update,
+    remove
 }

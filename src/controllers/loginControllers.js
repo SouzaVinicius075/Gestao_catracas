@@ -16,7 +16,7 @@ const auth = async (req, res) => {
 
 
         const token = jwt.sign(findUser[0], process.env.JWT_SECRET, {
-            expiresIn: '1H'
+            expiresIn: '10H'
         })
         return res.status(200).json({
             message: "Login realizado com sucesso",

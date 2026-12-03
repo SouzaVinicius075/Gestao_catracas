@@ -14,12 +14,12 @@ const list = async (req, res) => {
 }
 const insert = async (req, res) => {
     try {
-        let { id, descricao } = req.body;
+        let { id, descricao, horaInicio, horaFim } = req.body;
         const findService = await servicesModels.find({ OR: [{ descricao: descricao }, { id }] })
         if (findService != 0) {
             res.status(409).json("Service is already registered bro")
         }
-        const createService = await servicesModels.insert({ id, descricao })
+        const createService = await servicesModels.insert({ id, descricao, horaInicio, horaFim })
         return res.status(200).json(createService)
     } catch (error) {
         return res.status(500).json(error.message)

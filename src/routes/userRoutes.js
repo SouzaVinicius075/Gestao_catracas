@@ -6,5 +6,6 @@ const routes = Router()
 routes.post('/', userMiddlewares.validateBody, userControllers.insert)
     .get('/', userControllers.list)
     .get('/:userEmail', userControllers.find)
+    .put('/:userID', userControllers.update)
 
 export default routes
